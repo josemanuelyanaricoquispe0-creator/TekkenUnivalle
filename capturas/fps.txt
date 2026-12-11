@@ -1,0 +1,4 @@
+gpu=Intel(R) Iris(R) Xe Graphics res=1920x1080
+pelea informatica fps=55,4
+pelea tecnologia fps=64,2
+pelea entrada fps=52,7

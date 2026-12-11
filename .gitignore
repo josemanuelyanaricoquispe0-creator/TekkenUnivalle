@@ -1,0 +1,29 @@
+# Cachés y archivos locales que Unity regenera
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/.vs/
+/.idea/
+/.playwright-mcp/
+/*.csproj
+/*.sln
+/*.slnx
+*.log
+
+# Entornos y cachés de Python; se conservan scripts y modelos de voz
+**/piper-env/
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+
+# Credenciales locales
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+credentials.json

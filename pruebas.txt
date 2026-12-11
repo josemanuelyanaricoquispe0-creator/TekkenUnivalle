@@ -1,0 +1,20 @@
+OK    Enter pasa del inicio al menu
+OK    flecha abajo elige Versus
+OK    Versus abre seleccion de peleador
+OK    los dos jugadores confirman
+OK    empieza la pelea
+OK    la ronda queda en combate
+OK    D acerca al jugador 1
+OK    S agacha al jugador 1
+OK    Espacio salta
+OK    mantener W salta
+OK    Q da paso lateral
+OK    dos toques y mantener D corre
+OK    U lanza un jab
+OK    numpad 4 hace atacar al jugador 2
+OK    una patada quita vida
+OK    Esc pausa
+OK    Esc continua
+OK    combate de bots termina (marcador 2-0, especiales 4)
+OK    arcade: tres combates (Erick, German Rico, German Rico) y campeon
+OK    practica: no gasta reloj ni termina

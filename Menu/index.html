@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekken Univalle: elige el escenario</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --rojo: #d8143c;
+    --rojo-hondo: #5e0a1c;
+    --hueso: #f6f1ea;
+    --tinta: #0b0a10;
+    --salida: cubic-bezier(.23, 1, .32, 1);
+    --margen: clamp(16px, 3.2vw, 56px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--tinta);
+    color: var(--hueso);
+    font-family: Bahnschrift, "Roboto Condensed", "Arial Narrow", sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+  ::selection { background: var(--rojo); }
+  .fondo { position: fixed; inset: 0; }
+  .fondo img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transform: scale(1.035);
+    transition: opacity 220ms ease, transform 900ms var(--salida);
+  }
+  .fondo img.activa { opacity: 1; transform: scale(1); }
+  .fondo::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgb(11 10 16 / .72) 0, transparent 24%, transparent 46%, rgb(11 10 16 / .93) 88%);
+  }
+  main {
+    position: relative; height: 100%; display: grid; grid-template-rows: auto 1fr auto auto auto;
+    padding: var(--margen); gap: 14px;
+  }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  h1 {
+    font-size: clamp(30px, 4.6vw, 76px); font-weight: 700; font-stretch: condensed; font-style: italic;
+    text-transform: uppercase; line-height: .95; text-shadow: 0 3px 18px rgb(0 0 0 / .6);
+  }
+  .marca {
+    font-size: clamp(13px, 1.3vw, 20px); font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    background: var(--rojo); padding: 8px 22px; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    white-space: nowrap;
+  }
+  .ficha { grid-row: 3; text-shadow: 0 2px 14px rgb(0 0 0 / .85); }
+  .ficha h2 {
+    font-size: clamp(28px, 4vw, 64px); font-stretch: condensed; font-style: italic; text-transform: uppercase;
+    line-height: 1; text-wrap: balance;
+  }
+  .ficha p { font-size: clamp(15px, 1.4vw, 22px); margin-top: 6px; color: #e9dfe4; max-width: 62ch; }
+  .tira {
+    grid-row: 4; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(4px, .7vw, 12px); padding: 10px 0;
+  }
+  .tira button {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; cursor: pointer;
+    background: var(--hueso); padding: 2px; color: inherit; font: inherit;
+    clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%);
+    transition: transform 160ms var(--salida), background-color 120ms ease;
+  }
+  .tira button span {
+    display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; background: #17141f;
+    clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%);
+  }
+  .tira img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.55) brightness(.7); transition: filter 160ms ease; }
+  .tira b { font-size: clamp(24px, 3.4vw, 56px); font-style: italic; }
+  .tira button[aria-selected="true"] { background: var(--rojo); padding: 5px; transform: translateY(-10px) scale(1.06); z-index: 1; }
+  .tira button[aria-selected="true"] img { filter: none; }
+  .tira button:active { transform: scale(.97); }
+  .tira button:focus-visible { outline: none; background: #ffd23c; }
+  @media (hover: hover) and (pointer: fine) {
+    .tira button:hover img { filter: saturate(1) brightness(1); }
+  }
+  footer {
+    grid-row: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    border-top: 3px solid var(--rojo); padding-top: 12px; font-size: clamp(13px, 1.1vw, 17px);
+  }
+  .ayuda { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  kbd {
+    font: inherit; font-weight: 700; display: inline-block; min-width: 1.9em; text-align: center;
+    border: 1.5px solid rgb(246 241 234 / .65); border-radius: 4px; padding: 1px 6px; margin-right: 4px;
+  }
+  .accion {
+    font: inherit; font-size: clamp(16px, 1.5vw, 24px); font-weight: 700; text-transform: uppercase; font-style: italic;
+    color: var(--hueso); background: var(--rojo); border: 0; cursor: pointer; padding: 12px 44px; min-height: 48px;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    transition: transform 140ms var(--salida), background-color 140ms ease;
+  }
+  .accion:hover { background: #f02a52; }
+  .accion:active { transform: scale(.97); }
+  .accion:focus-visible { outline: none; background: #ffd23c; color: var(--tinta); }
+  dialog {
+    border: 0; background: transparent; color: var(--hueso); font: inherit; width: 100vw; max-width: 100vw;
+    margin: auto; text-align: center;
+  }
+  dialog::backdrop { background: rgb(11 10 16 / .55); }
+  .banda {
+    background: linear-gradient(100deg, var(--rojo-hondo), var(--rojo) 50%, var(--rojo-hondo));
+    padding: clamp(24px, 5vh, 56px) 20px; display: grid; gap: 18px; justify-items: center;
+  }
+  .banda h2 { font-size: clamp(32px, 6vw, 92px); font-style: italic; font-stretch: condensed; text-transform: uppercase; line-height: 1; }
+  .banda .accion { background: var(--tinta); }
+  .banda .accion:focus-visible { background: #ffd23c; }
+  dialog[open] .banda { animation: golpe 260ms var(--salida); }
+  @keyframes golpe { from { opacity: 0; transform: scaleY(.6); } }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 700px) and (orientation: portrait) {
+    .tira { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .marca { display: none; }
+    .ayuda { display: none; }
+    .accion { width: 100%; }
+  }
+  @media (max-height: 520px) {
+    main { padding: 12px 20px; gap: 6px; }
+    .tira button { aspect-ratio: 16 / 9; }
+    .ficha p { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fondo img { transform: none; transition: opacity 160ms ease; }
+    .tira button { transition: background-color 120ms ease; }
+    .tira button[aria-selected="true"] { transform: none; }
+    dialog[open] .banda { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"></div>
+<main>
+  <header>
+    <h1>Elige el escenario</h1>
+    <div class="marca">Tekken Univalle</div>
+  </header>
+  <section class="ficha" aria-live="polite">
+    <h2 id="nombre"></h2>
+    <p id="detalle"></p>
+  </section>
+  <ul class="tira" role="listbox" aria-label="Escenarios" aria-orientation="horizontal"></ul>
+  <footer>
+    <div class="ayuda">
+      <span><kbd>&larr;</kbd><kbd>&rarr;</kbd>Elegir</span>
+      <span><kbd>Enter</kbd>Confirmar</span>
+      <span><kbd>R</kbd>Al azar</span>
+      <span id="mando">Sin mando conectado</span>
+    </div>
+    <button class="accion" id="confirmar" type="button">Confirmar</button>
+  </footer>
+</main>
+<dialog id="elegido" aria-labelledby="elegidoNombre">
+  <div class="banda">
+    <h2 id="elegidoNombre"></h2>
+    <p>Escenario listo para la pelea.</p>
+    <button class="accion" id="volver" type="button">Cambiar escenario</button>
+  </div>
+</dialog>
+<script>
+const ESCENARIOS = [
+  { id: "informatica", nombre: "Informática de noche", detalle: "Facultad de Informática y Electrónica: neón, pantallas y piso mojado." },
+  { id: "tecnologia", nombre: "Tecnología al atardecer", detalle: "Facultad de Tecnología: puños de piedra, braseros y hojas rojas." },
+  { id: "entrada", nombre: "Feria en la entrada", detalle: "Bienvenidos a Univalle: banderines, salteñas y jacarandas." },
+  { id: "informatica_dia", nombre: "Informática de día", detalle: "La fachada de vidrio a plena luz." },
+  { id: "tecnologia_dia", nombre: "Tecnología de día", detalle: "Ladrillo, torre de espejo y la escultura de cubos." },
+  { id: "entrada_dia", nombre: "Entrada de día", detalle: "El ingreso de alumnos como se ve cada mañana." },
+];
+const AZAR = { id: null, nombre: "Al azar", detalle: "Que decida la suerte." };
+const opciones = [AZAR, ...ESCENARIOS];
+
+const fondo = document.querySelector(".fondo");
+const tira = document.querySelector(".tira");
+const nombre = document.getElementById("nombre");
+const detalle = document.getElementById("detalle");
+const dialogo = document.getElementById("elegido");
+let actual = 1, sorteando = false;
+
+for (const e of ESCENARIOS) {
+  const img = new Image();
+  img.src = `img/${e.id}.jpg`;
+  img.alt = "";
+  img.dataset.id = e.id;
+  fondo.append(img);
+}
+
+const botones = opciones.map((e, i) => {
+  const li = document.createElement("li");
+  li.role = "presentation";
+  const b = document.createElement("button");
+  b.type = "button";
+  b.role = "option";
+  b.setAttribute("aria-label", e.nombre);
+  b.innerHTML = e.id ? `<span><img src="img/${e.id}_mini.jpg" alt=""></span>` : "<span><b>?</b></span>";
+  b.addEventListener("click", () => { if (sorteando) return; if (i === actual) confirmar(); else elegir(i); });
+  li.append(b);
+  tira.append(li);
+  return b;
+});
+
+function elegir(i, enfocar = true) {
+  actual = (i + opciones.length) % opciones.length;
+  const e = opciones[actual];
+  botones.forEach((b, k) => { b.setAttribute("aria-selected", k === actual); b.tabIndex = k === actual ? 0 : -1; });
+  if (enfocar) botones[actual].focus({ preventScroll: true });
+  nombre.textContent = e.nombre;
+  detalle.textContent = e.detalle;
+  if (e.id) for (const img of fondo.children) img.classList.toggle("activa", img.dataset.id === e.id);
+}
+
+function sortear() {
+  if (sorteando) return;
+  sorteando = true;
+  const destino = 1 + Math.floor(Math.random() * ESCENARIOS.length);
+  let pasos = 12 + destino, i = 0;
+  (function girar() {
+    elegir(1 + (i % ESCENARIOS.length));
+    if (++i < pasos) setTimeout(girar, 55 + i * 6);
+    else { sorteando = false; mostrar(); }
+  })();
+}
+
+function mostrar() {
+  document.getElementById("elegidoNombre").textContent = opciones[actual].nombre;
+  dialogo.showModal();
+  localStorage.setItem("escenario", opciones[actual].id);
+}
+
+function confirmar() {
+  if (sorteando) return;
+  if (!opciones[actual].id) sortear(); else mostrar();
+}
+
+function cerrar() { dialogo.close(); botones[actual].focus(); }
+
+document.getElementById("confirmar").addEventListener("click", confirmar);
+document.getElementById("volver").addEventListener("click", cerrar);
+addEventListener("keydown", (ev) => {
+  if (dialogo.open || sorteando) return;
+  const paso = { ArrowLeft: -1, ArrowRight: 1, a: -1, d: 1 }[ev.key];
+  if (paso) { ev.preventDefault(); elegir(actual + paso); }
+  else if (ev.key === "r" || ev.key === "R") sortear();
+  else if (ev.key === "Enter" && ev.target.id !== "confirmar") { ev.preventDefault(); confirmar(); }
+});
+
+// Mando: cruceta o palanca para elegir, A confirma, B vuelve, Y al azar.
+let previo = {}, repetir = 0;
+function leerMando(t) {
+  const m = [...navigator.getGamepads()].find(Boolean);
+  document.getElementById("mando").textContent = m ? "Mando: A confirmar, B volver, Y al azar" : "Sin mando conectado";
+  if (m) {
+    const p = (n) => m.buttons[n]?.pressed;
+    const ahora = {
+      izq: p(14) || m.axes[0] < -0.5,
+      der: p(15) || m.axes[0] > 0.5,
+      a: p(0), b: p(1), y: p(3),
+    };
+    const nuevo = (k) => ahora[k] && !previo[k];
+    if (dialogo.open) { if (nuevo("a") || nuevo("b")) cerrar(); }
+    else if (!sorteando) {
+      const dir = ahora.der ? 1 : ahora.izq ? -1 : 0;
+      if (dir && (nuevo("izq") || nuevo("der") || t > repetir)) {
+        elegir(actual + dir);
+        repetir = t + (nuevo("izq") || nuevo("der") ? 380 : 140);
+      }
+      if (nuevo("a")) confirmar();
+      if (nuevo("y")) sortear();
+    }
+    previo = ahora;
+  }
+  requestAnimationFrame(leerMando);
+}
+requestAnimationFrame(leerMando);
+elegir(1);
+</script>
+</body>
+</html>

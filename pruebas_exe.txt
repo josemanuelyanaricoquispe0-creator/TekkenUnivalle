@@ -1,0 +1,68 @@
+OK    Enter pasa del inicio al menu
+OK    flecha abajo elige Versus
+OK    Versus abre seleccion de peleador
+OK    los dos jugadores confirman
+OK    Navidad suena con villancicos (Jingle Bells y villancicos)
+OK    empieza la pelea
+OK    la ronda queda en combate
+OK    D acerca al jugador 1
+OK    S agacha al jugador 1
+OK    Espacio salta
+OK    el salto corto esquiva el barrido
+OK    mantener W salta
+OK    mantener W da el salto largo
+OK    Q da paso lateral
+OK    dos toques y mantener D corre
+OK    U lanza un jab
+OK    numpad 4 hace atacar al jugador 2
+OK    una patada quita vida
+OK    Esc pausa
+OK    Esc continua
+OK    DATO combos: fase Combate, vida 220/204, pantalla Pelea
+OK    erick: Triple patada (3 de 3 golpes)
+OK    erick: Cuatro tiempos (4 de 4 golpes)
+OK    erick: Lluvia de patadas (4 de 4 golpes)
+OK    erick: Triple patada apretado rapido
+OK    erick: Cuatro tiempos apretado rapido
+OK    erick: Lluvia de patadas apretado rapido
+OK    erick: Barrida y patada quita 32
+OK    erick: el rival se suelta con I
+OK    german: Uno dos (3 de 3 golpes)
+OK    german: Gancho del rector (3 de 3 golpes)
+OK    german: Boxeo en el aire (4 de 4 golpes)
+OK    german: Uno dos apretado rapido
+OK    german: Gancho del rector apretado rapido
+OK    german: Boxeo en el aire apretado rapido
+OK    german: Cabezazo y gancho quita 32
+OK    german: el rival se suelta con I
+OK    guido: Golpe doble (2 de 2 golpes)
+OK    guido: Aplanadora (3 de 3 golpes)
+OK    guido: Examen final (3 de 3 golpes)
+OK    guido: Golpe doble apretado rapido
+OK    guido: Aplanadora apretado rapido
+OK    guido: Examen final apretado rapido
+OK    guido: Azote de laboratorio quita 32
+OK    guido: el rival se suelta con I
+OK    donramon: Tres cachetadas (3 de 3 golpes)
+OK    donramon: Berrinche (3 de 3 golpes)
+OK    donramon: Toma lo que es tuyo (4 de 4 golpes)
+OK    donramon: Tres cachetadas apretado rapido
+OK    donramon: Berrinche apretado rapido
+OK    donramon: Toma lo que es tuyo apretado rapido
+OK    donramon: Coscorrón quita 30
+OK    donramon: el rival se suelta con I
+OK    combate de bots termina (marcador 2-0, especiales 5)
+OK    arcade: tres combates (Erick, German Rico, German Rico) y campeon
+OK    practica: no gasta reloj ni termina
+OK    el mando virtual se detecta (1 dispositivo)
+OK    la cruceta mueve al jugador con mando
+OK    el boton X da un jab
+OK    el boton A da una patada
+OK    arriba en el mando salta
+OK    en el mando X X Y rapido hace el combo
+OK    Guido pelea y gana (Ing. Guido Pérez)
+OK    Don Ramón pelea y gana (Don Ramón)
+DATO  informatica: 80 FPS en el editor (1280x720)
+DATO  tecnologia: 94 FPS en el editor (1280x720)
+DATO  entrada: 80 FPS en el editor (1280x720)
+DATO  navidad: 132 FPS en el editor (1280x720)

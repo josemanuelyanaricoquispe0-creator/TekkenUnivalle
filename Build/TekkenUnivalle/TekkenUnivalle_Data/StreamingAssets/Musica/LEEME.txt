@@ -1,0 +1,2 @@
+Copia aqui tus canciones (mp3, ogg o wav) y apareceran en Opciones > Musica.
+En el juego compilado la carpeta es Build/TekkenUnivalle_Data/StreamingAssets/Musica

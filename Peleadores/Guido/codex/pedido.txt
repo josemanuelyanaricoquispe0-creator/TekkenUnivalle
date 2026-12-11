@@ -1,0 +1,11 @@
+Usa la herramienta de imágenes. Las dos fotos adjuntas son de la misma persona (cuerpo entero y un acercamiento de la cara). Es mi profesor, el ingeniero Guido Pérez, y tengo su permiso para convertirlo en personaje de un videojuego universitario. Genera una imagen fotorrealista de referencia de cuerpo entero para modelarlo en 3D.
+
+Lo más importante es el parecido: es una edición fiel de esta persona, no un rostro nuevo. No lo embellezcas, no lo rejuvenezcas, no lo adelgaces ni cambies su etnia. Conserva la forma de la cara, la frente amplia con entradas, el cabello negro corto peinado hacia atrás, las cejas, la nariz, los labios, las orejas, el tono de piel y las arrugas, y su contextura.
+
+Lo único que cambia en la cara: ojos abiertos, mirando a la cámara, expresión neutra con la boca cerrada.
+
+Ropa igual a la foto: camisa rosa muy claro de manga corta por encima del codo con cuello abierto, pantalón azul marino, cinturón negro, zapatos de cuero marrón. Sin el marcador en las manos.
+
+Postura en A: de pie, totalmente de frente, brazos rectos separados unos 40 grados del cuerpo sin tocarlo, manos abiertas con los cinco dedos separados, piernas separadas al ancho de los hombros, cuerpo completo visible de la cabeza a los zapatos. Imagen vertical en la mayor resolución posible. Fondo blanco liso, luz suave y pareja, sin sombras en el piso.
+
+Guarda el resultado como guido_frente.png en la carpeta actual y dime la ruta.
